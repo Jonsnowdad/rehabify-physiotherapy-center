@@ -200,10 +200,4 @@ export const enDictionary: SiteDictionary = {
     retryCta: "Try Again",
     homeCta: "Return Home",
   },
-  stage3Notice: {
-    eyebrow: "Stage 3 · Foundation Shell",
-    heading: "Bilingual architecture, central clinic config, and navigation shell are active.",
-    body: "This Stage 3 checkpoint verifies locale routing (/ and /hi), language switching, sticky header, mobile drawer, centralized WhatsApp/phone/directions wiring, and typography before full Stage 4 section assembly.",
-    anchorsHeading: "Planned Page Sections (Stage 4)",
-  },
 };

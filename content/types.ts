@@ -136,10 +136,4 @@ export interface SiteDictionary {
     retryCta: string;
     homeCta: string;
   };
-  stage3Notice: {
-    eyebrow: string;
-    heading: string;
-    body: string;
-    anchorsHeading: string;
-  };
 }

@@ -1,24 +1,18 @@
 "use client";
 
 import { useEffect } from "react";
-import { useParams } from "next/navigation";
-import { getLocalePath, isSupportedLocale } from "@/config/site";
+import { getLocalePath, type Locale } from "@/config/site";
 import { getDictionary } from "@/content";
 import { Button } from "@/components/ui/Button";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 
-export default function LocaleError({
-  error,
-  reset,
-}: {
+interface RouteErrorViewProps {
+  locale: Locale;
   error: Error & { digest?: string };
   reset: () => void;
-}) {
-  const params = useParams<{ locale?: string }>();
-  const locale =
-    typeof params?.locale === "string" && isSupportedLocale(params.locale)
-      ? params.locale
-      : "en";
+}
+
+export function RouteErrorView({ locale, error, reset }: RouteErrorViewProps) {
   const dictionary = getDictionary(locale);
 
   useEffect(() => {
