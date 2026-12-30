@@ -2,6 +2,7 @@ import { MessageCircle } from "lucide-react";
 import { buildWhatsAppUrl, clinicConfig } from "@/config/clinic";
 import type { Locale } from "@/config/site";
 import type { SiteDictionary } from "@/content";
+import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import { PlaceholderFrame } from "@/components/ui/PlaceholderFrame";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -24,15 +25,15 @@ export function Practitioner({ locale, dictionary }: PractitionerProps) {
       className="border-b border-border bg-paper py-16 sm:py-20 lg:py-28"
     >
       <div className="site-container grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-        <div className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
+        <Reveal className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
           <PlaceholderFrame
             title={practitioner.portraitPlaceholderTitle}
             note={practitioner.portraitPlaceholderNote}
             aspectClass="aspect-[4/5]"
           />
-        </div>
+        </Reveal>
 
-        <div className="lg:col-span-7">
+        <Reveal delay={0.08} className="lg:col-span-7">
           <SectionLabel>{practitioner.eyebrow}</SectionLabel>
           <h2
             id="practitioner-heading"
@@ -76,7 +77,7 @@ export function Practitioner({ locale, dictionary }: PractitionerProps) {
               <span>{dictionary.hero.primaryCta}</span>
             </Button>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

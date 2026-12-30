@@ -4,6 +4,12 @@ All notable milestone changes to the Rehabify Physiotherapy Clinic website are r
 
 ## [Unreleased]
 
+### Stage 5 & Stage 6 — Motion System & Functional E2E Integration (2026-12-30)
+- Added `motion@15.0.3` and implemented hydration-safe reduced-motion architecture: `ReducedMotionProvider` (`<MotionConfig reducedMotion="user">`), restrained scroll `Reveal` wrapper, offscreen-pausing `HeroVisual` SVG animation, bilingual `MovementTicker` with CSS `motion-reduce` static fallback, staggered first-paint CSS Hero entrance, and tactile hover/press micro-interactions on `Button` and `ServiceRow`.
+- Added `@playwright/test@1.66.1`, `playwright.config.ts`, `test:e2e` script, and full Stage 6 E2E suite (`tests/e2e/rehabify.spec.ts`) covering F-01–F-16, A-01/A-04/A-05/A-08/A-10, and responsive overflow checks across `360px`, `375px`, `768px`, `1024px`, and `1440px` in EN and HI.
+- Fixed two defects caught by Playwright E2E: `23px` horizontal overflow at `1024px` from `HeroVisual` ambient glow (`contain: paint` + `overflow-x: clip`) and SSR/client hydration mismatch under `prefers-reduced-motion: reduce`.
+- Verified `pnpm typecheck`, `pnpm lint`, `pnpm test` (8/8), `pnpm build` (all static), and `pnpm test:e2e` (8/8 passed in 6.6s).
+
 ### Stage 4 — Static Page Build & Browser QA (2026-12-30)
 - Built all 9 editorial sections in Master Bible order without animation dependency: `Hero` (with lightweight original non-diagnostic `HeroMovementArt` SVG), `Approach`, `Services` (with `ServiceRow` and honest pending-confirmation notice), `PatientJourney` (Deep Forest contrast band), `Practitioner` (honest portrait/credentials/bio staging placeholders), `Location` (centralized contact ledger, pending hours notice, clinic photo placeholder), and `FinalCTA` flowing into `Footer`.
 - Refactored locale routing from dynamic `app/[locale]` to explicit static `app/(en)` and `app/hi` routes sharing `LocaleShell`, `HomePageContent`, and `buildLocaleMetadata`, making `/` and `/hi` 100% static prerendered and ensuring all unmatched URLs (including single-segment `/does-not-exist`) render the styled bilingual `app/global-not-found.tsx` 404 page.

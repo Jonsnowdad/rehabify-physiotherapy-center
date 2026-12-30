@@ -41,6 +41,10 @@ export interface SiteDictionary {
     visualCaption: string;
     visualAlt: string;
   };
+  ticker: {
+    ariaLabel: string;
+    items: readonly string[];
+  };
   approach: {
     eyebrow: string;
     heading: string;

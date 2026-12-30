@@ -24,7 +24,7 @@ export function ServiceRow({
   ctaHref,
 }: ServiceRowProps) {
   return (
-    <article className="group border-b border-border py-7 transition-colors first:border-t sm:py-9">
+    <article className="group border-b border-border py-7 transition-colors duration-200 first:border-t hover:bg-pale-sage/25 focus-within:bg-pale-sage/25 sm:px-3 sm:py-9">
       <div className="grid gap-5 lg:grid-cols-12 lg:items-start lg:gap-8">
         <div className="flex items-baseline gap-4 lg:col-span-5">
           <span className="shrink-0 text-xs font-semibold tracking-[0.14em] text-muted">
@@ -56,10 +56,13 @@ export function ServiceRow({
             href={ctaHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-forest/25 bg-paper px-4 py-2 text-sm font-semibold text-forest no-underline transition-colors hover:border-forest hover:bg-forest hover:text-paper"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-forest/25 bg-paper px-4 py-2 text-sm font-semibold text-forest no-underline transition-colors duration-200 hover:border-forest hover:bg-forest hover:text-paper"
           >
             <span>{ctaLabel}</span>
-            <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <ArrowUpRight
+              className="h-4 w-4 shrink-0 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
           </a>
         </div>
       </div>
