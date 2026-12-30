@@ -5,6 +5,7 @@ import { getDictionary } from "@/content";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { StagingNotice } from "@/components/layout/StagingNotice";
+import { ReducedMotionProvider } from "@/components/motion/ReducedMotion";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -34,15 +35,17 @@ export function LocaleShell({ locale, children }: LocaleShellProps) {
       className={`${manrope.variable} ${notoDevanagari.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-ivory text-ink antialiased">
-        <a href="#main-content" className="skip-link">
-          {dictionary.accessibility.skipToContent}
-        </a>
-        <StagingNotice dictionary={dictionary} />
-        <Header locale={locale} dictionary={dictionary} />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <Footer locale={locale} dictionary={dictionary} />
+        <ReducedMotionProvider>
+          <a href="#main-content" className="skip-link">
+            {dictionary.accessibility.skipToContent}
+          </a>
+          <StagingNotice dictionary={dictionary} />
+          <Header locale={locale} dictionary={dictionary} />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer locale={locale} dictionary={dictionary} />
+        </ReducedMotionProvider>
       </body>
     </html>
   );

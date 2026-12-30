@@ -22,7 +22,7 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
 };
 
 const BASE_CLASSES =
-  "inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-tight transition-colors duration-150 cursor-pointer no-underline select-none";
+  "inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-tight transition-[background-color,border-color,color,transform] duration-150 motion-safe:active:scale-[0.985] cursor-pointer no-underline select-none";
 
 interface SharedProps {
   variant?: ButtonVariant;

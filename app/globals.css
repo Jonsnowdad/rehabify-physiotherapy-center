@@ -39,6 +39,7 @@ html {
   scroll-padding-top: calc(var(--header-height) + 1.5rem);
   background-color: var(--color-ivory);
   color: var(--color-ink);
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -112,4 +113,104 @@ html[lang="hi"] h3 {
 
 .skip-link:focus {
   left: 1rem;
+}
+
+/* Stage 5 — Restrained GPU-composited motion utilities (respects reduced motion) */
+@keyframes rehabify-hero-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes rehabify-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rehabify-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes rehabify-glow {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes rehabify-ticker {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.rehabify-hero-stagger {
+  animation: rehabify-hero-enter 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rehabify-orbit-slow {
+  animation: rehabify-orbit 34s linear infinite;
+}
+
+.rehabify-orbit-reverse {
+  animation: rehabify-orbit 42s linear infinite reverse;
+}
+
+.rehabify-float-gentle {
+  animation: rehabify-float 8s ease-in-out infinite;
+}
+
+.rehabify-ambient-glow {
+  animation: rehabify-glow 9s ease-in-out infinite;
+}
+
+.rehabify-ambient-glow-delayed {
+  animation: rehabify-glow 11s ease-in-out 2s infinite;
+}
+
+.rehabify-ticker-track {
+  animation: rehabify-ticker 36s linear infinite;
+}
+
+.group:hover .rehabify-ticker-track,
+.group:focus-within .rehabify-ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rehabify-reveal,
+  .rehabify-hero-stagger,
+  .rehabify-orbit-slow,
+  .rehabify-orbit-reverse,
+  .rehabify-float-gentle,
+  .rehabify-ambient-glow,
+  .rehabify-ambient-glow-delayed,
+  .rehabify-ticker-track {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
 }

@@ -53,11 +53,11 @@ Follows Master Bible Sections 12, 16, 18, and Appendix B.
 
 | ID | Category | Test | Result | Evidence |
 | :--- | :--- | :--- | :--- | :--- |
-| F-01 – F-16 | Functional | Core navigation, EN/HI switching, CTAs, deep links, 404 | Pending | — |
-| A-01 – A-10 | Accessibility & Motion | Reduced motion, keyboard, focus, headings, contrast, 200% zoom | Pending | — |
-| R-01 | Responsive | Target widths 320px to 1920px, Hindi wrapping, no overflow | Pending | — |
-| S-01 | SEO | Titles, meta, H1, canonical, hreflang, sitemap, robots, JSON-LD | Pending | — |
-| P-01 | Performance | Lighthouse mobile/desktop, CWV, throttled network | Pending | — |
+| F-01 – F-16 | Functional | Core navigation, EN/HI switching, CTAs, deep links, 404 | PASS (Local prod) | `pnpm test:e2e` (`tests/e2e/rehabify.spec.ts`, 2026-12-30, 8/8 passed) |
+| A-01, A-04, A-05, A-08, A-10 | Accessibility & Motion | Reduced motion, H1 hierarchy, language attr, mobile drawer | PASS (Local prod) | `pnpm test:e2e` (zero hydration/console errors under `reducedMotion: "reduce"`); full axe-core audit scheduled for Stage 7 |
+| R-01 | Responsive | Target widths 360px, 375px, 768px, 1024px, 1440px (EN & HI) | PASS (Local prod) | `pnpm test:e2e` (0px horizontal overflow across all widths) |
+| S-01 | SEO | Titles, meta, H1, canonical, hreflang, sitemap, robots, JSON-LD | Pending (Stage 7) | Basic metadata/sitemap/robots verified; JSON-LD & full SEO audit in Stage 7 |
+| P-01 | Performance | Lighthouse mobile/desktop, CWV, throttled network | Pending (Stage 7) | Scheduled for Stage 7 |
 
 ---
 

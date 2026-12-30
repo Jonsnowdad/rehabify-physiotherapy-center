@@ -1,5 +1,6 @@
 import type { Locale } from "@/config/site";
 import { getDictionary } from "@/content";
+import { MovementTicker } from "@/components/motion/MovementTicker";
 import { Approach } from "@/components/sections/Approach";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { Hero } from "@/components/sections/Hero";
@@ -18,6 +19,10 @@ export function HomePageContent({ locale }: HomePageContentProps) {
   return (
     <>
       <Hero locale={locale} dictionary={dictionary} />
+      <MovementTicker
+        ariaLabel={dictionary.ticker.ariaLabel}
+        items={dictionary.ticker.items}
+      />
       <Approach dictionary={dictionary} />
       <Services locale={locale} dictionary={dictionary} />
       <PatientJourney dictionary={dictionary} />

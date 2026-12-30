@@ -46,6 +46,17 @@ export const enDictionary: SiteDictionary = {
     visualCaption: "Illustrative abstract movement study — not a diagnostic scan.",
     visualAlt: "Abstract layered botanical and human posture contour lines representing balanced movement",
   },
+  ticker: {
+    ariaLabel: "Clinic focus themes",
+    items: [
+      "Physiotherapy",
+      "Movement",
+      "Rehabilitation",
+      "Makronia · Sagar",
+      "Listening First",
+      "Direct Clinic Enquiry",
+    ],
+  },
   approach: {
     eyebrow: "Our Approach",
     heading: "Care starts with listening and understanding your goals.",
