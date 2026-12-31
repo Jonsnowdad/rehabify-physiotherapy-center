@@ -43,9 +43,13 @@ export function Approach({ dictionary }: ApproachProps) {
                 className="flex flex-col border-t-2 border-forest/15 pt-5 md:border-t-0 md:pt-0"
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-sm font-semibold tracking-wider text-clay">
+                  <span className="text-sm font-semibold tracking-wider text-forest">
                     {pillar.number}
                   </span>
+                  <span
+                    aria-hidden="true"
+                    className="h-px w-8 bg-clay/65"
+                  />
                   <span
                     aria-hidden="true"
                     className="h-px flex-1 bg-border"

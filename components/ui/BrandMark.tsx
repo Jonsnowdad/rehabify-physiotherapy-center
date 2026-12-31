@@ -50,7 +50,7 @@ export function BrandMark({ tone = "light" }: BrandMarkProps) {
         <span
           className={`text-[1.0625rem] font-bold tracking-[0.06em] uppercase ${textColor}`}
         >
-          Rehabify
+          Rehabify{" "}
         </span>
         <span className={`mt-0.5 text-[0.625rem] font-medium tracking-[0.12em] uppercase ${subColor}`}>
           Physiotherapy

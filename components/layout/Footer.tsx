@@ -32,10 +32,10 @@ export function Footer({ locale, dictionary }: FooterProps) {
           <div className="lg:col-span-4">
             <a
               href={getLocalePath(locale)}
-              aria-label={dictionary.accessibility.homeLinkLabel}
               className="inline-flex min-h-[44px] items-center no-underline"
             >
               <BrandMark tone="dark" />
+              <span className="sr-only"> — {dictionary.accessibility.homeLinkLabel}</span>
             </a>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-sage">
               {dictionary.footer.summary}

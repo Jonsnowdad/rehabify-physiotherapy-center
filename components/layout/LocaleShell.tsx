@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { StagingNotice } from "@/components/layout/StagingNotice";
 import { ReducedMotionProvider } from "@/components/motion/ReducedMotion";
+import { buildClinicJsonLd } from "@/lib/structured-data";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -28,6 +29,7 @@ interface LocaleShellProps {
 
 export function LocaleShell({ locale, children }: LocaleShellProps) {
   const dictionary = getDictionary(locale);
+  const jsonLd = buildClinicJsonLd(locale);
 
   return (
     <html
@@ -35,6 +37,10 @@ export function LocaleShell({ locale, children }: LocaleShellProps) {
       className={`${manrope.variable} ${notoDevanagari.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-ivory text-ink antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <ReducedMotionProvider>
           <a href="#main-content" className="skip-link">
             {dictionary.accessibility.skipToContent}

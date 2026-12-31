@@ -57,8 +57,8 @@ export function Location({ locale, dictionary }: LocationProps) {
           {/* Structured clinic contact ledger */}
           <Reveal delay={0.06} className="lg:col-span-7">
             <div className="rounded-2xl border border-border bg-paper p-6 sm:p-8">
-              <dl className="divide-y divide-border">
-                <div className="pb-6">
+              <dl className="grid gap-6 sm:grid-cols-2">
+                <div className="border-b border-border pb-6 sm:col-span-2">
                   <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                     <MapPin className="h-4 w-4 text-clay" aria-hidden="true" />
                     <span>{location.addressLabel}</span>
@@ -67,47 +67,45 @@ export function Location({ locale, dictionary }: LocationProps) {
                     {address}
                   </dd>
                   {!clinicConfig.contact.googleMaps.value.exactPinConfirmed ? (
-                    <p className="mt-1.5 text-xs text-muted">
+                    <dd className="mt-1.5 text-xs text-muted">
                       {location.directionsPendingNote}
-                    </p>
+                    </dd>
                   ) : null}
                 </div>
 
-                <div className="grid gap-6 py-6 sm:grid-cols-2">
-                  <div>
-                    <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-                      <MessageCircle className="h-4 w-4 text-clay" aria-hidden="true" />
-                      <span>{location.whatsappLabel}</span>
-                    </dt>
-                    <dd className="mt-2">
-                      <a
-                        href={whatsappUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-[44px] items-center text-lg font-semibold text-forest hover:underline"
-                      >
-                        {clinicConfig.contact.whatsapp.value.display}
-                      </a>
-                    </dd>
-                  </div>
-
-                  <div>
-                    <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-                      <Phone className="h-4 w-4 text-clay" aria-hidden="true" />
-                      <span>{location.callLabel}</span>
-                    </dt>
-                    <dd className="mt-2">
-                      <a
-                        href={phoneUrl}
-                        className="inline-flex min-h-[44px] items-center text-lg font-semibold text-forest hover:underline"
-                      >
-                        {clinicConfig.contact.callPhone.value.display}
-                      </a>
-                    </dd>
-                  </div>
+                <div className="border-b border-border pb-6">
+                  <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                    <MessageCircle className="h-4 w-4 text-clay" aria-hidden="true" />
+                    <span>{location.whatsappLabel}</span>
+                  </dt>
+                  <dd className="mt-2">
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center text-lg font-semibold text-forest hover:underline"
+                    >
+                      {clinicConfig.contact.whatsapp.value.display}
+                    </a>
+                  </dd>
                 </div>
 
-                <div className="pt-6">
+                <div className="border-b border-border pb-6">
+                  <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                    <Phone className="h-4 w-4 text-clay" aria-hidden="true" />
+                    <span>{location.callLabel}</span>
+                  </dt>
+                  <dd className="mt-2">
+                    <a
+                      href={phoneUrl}
+                      className="inline-flex min-h-[44px] items-center text-lg font-semibold text-forest hover:underline"
+                    >
+                      {clinicConfig.contact.callPhone.value.display}
+                    </a>
+                  </dd>
+                </div>
+
+                <div className="sm:col-span-2">
                   <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                     <Clock className="h-4 w-4 text-clay" aria-hidden="true" />
                     <span>{location.hoursLabel}</span>

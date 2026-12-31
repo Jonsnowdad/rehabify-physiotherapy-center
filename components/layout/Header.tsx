@@ -21,10 +21,10 @@ export function Header({ locale, dictionary }: HeaderProps) {
       <div className="site-container flex h-full items-center justify-between gap-4">
         <a
           href={homeHref}
-          aria-label={dictionary.accessibility.homeLinkLabel}
           className="inline-flex min-h-[44px] items-center rounded-lg pr-2 no-underline"
         >
           <BrandMark />
+          <span className="sr-only"> — {dictionary.accessibility.homeLinkLabel}</span>
         </a>
 
         <nav

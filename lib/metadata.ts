@@ -5,6 +5,12 @@ import { getDictionary } from "@/content";
 export function buildLocaleMetadata(locale: Locale): Metadata {
   const dictionary = getDictionary(locale);
   const metadataBase = new URL(siteConfig.baseUrl);
+  const ogImage = {
+    url: "/opengraph-image",
+    width: 1200,
+    height: 630,
+    alt: dictionary.meta.title,
+  };
 
   return {
     metadataBase,
@@ -26,6 +32,13 @@ export function buildLocaleMetadata(locale: Locale): Metadata {
       title: dictionary.meta.title,
       description: dictionary.meta.description,
       url: getLocalePath(locale),
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: dictionary.meta.title,
+      description: dictionary.meta.description,
+      images: [ogImage.url],
     },
     robots: siteConfig.isStagingPreview
       ? { index: false, follow: false }
