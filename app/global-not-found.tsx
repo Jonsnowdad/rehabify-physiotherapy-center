@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope, Noto_Sans_Devanagari } from "next/font/google";
-import { getLocalePath } from "@/config/site";
+import { getLocalePath, siteConfig } from "@/config/site";
 import { getDictionary } from "@/content";
 import "./globals.css";
 
@@ -19,6 +19,7 @@ const notoDevanagari = Noto_Sans_Devanagari({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.baseUrl),
   title: "404 — Page Not Found | Rehabify Physiotherapy Clinic",
   description: "The requested page could not be found.",
   robots: { index: false, follow: false },

@@ -42,7 +42,6 @@ export function LanguageSwitcher({
         href={getLocalePath("en")}
         hrefLang="en"
         lang="en"
-        aria-label={accessibility.switchToEnglish}
         aria-current={currentLocale === "en" ? "page" : undefined}
         onClick={(event) => handleSwitch(event, "en")}
         className={`inline-flex min-h-[36px] min-w-[40px] items-center justify-center rounded-full px-3 transition-colors ${
@@ -51,13 +50,13 @@ export function LanguageSwitcher({
             : "text-muted hover:text-forest"
         }`}
       >
-        EN
+        <span>EN</span>
+        <span className="sr-only"> ({accessibility.switchToEnglish})</span>
       </a>
       <a
         href={getLocalePath("hi")}
         hrefLang="hi"
         lang="hi"
-        aria-label={accessibility.switchToHindi}
         aria-current={currentLocale === "hi" ? "page" : undefined}
         onClick={(event) => handleSwitch(event, "hi")}
         className={`inline-flex min-h-[36px] min-w-[48px] items-center justify-center rounded-full px-3 transition-colors ${
@@ -66,7 +65,8 @@ export function LanguageSwitcher({
             : "text-muted hover:text-forest"
         }`}
       >
-        हिंदी
+        <span>हिंदी</span>
+        <span className="sr-only"> ({accessibility.switchToHindi})</span>
       </a>
     </nav>
   );

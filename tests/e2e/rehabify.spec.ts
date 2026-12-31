@@ -120,14 +120,14 @@ test.describe("Stage 5 & Stage 6 — Functional, Bilingual, Motion & Responsive 
     await page.goto("/#visit");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
 
-    await page.getByRole("link", { name: "Switch to Hindi" }).click();
+    await page.getByRole("link", { name: /हिंदी/ }).click();
     await page.waitForURL(/\/hi#visit$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "hi");
     await expect(page.locator("h1")).toContainText("सही गतिशीलता");
 
     // Switch back HI -> EN preserving #about
     await page.goto("/hi#about");
-    await page.getByRole("link", { name: "अंग्रेजी में बदलें" }).click();
+    await page.getByRole("link", { name: /EN/ }).click();
     await page.waitForURL(/\/#about$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
   });

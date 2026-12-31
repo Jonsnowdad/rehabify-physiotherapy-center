@@ -4,6 +4,14 @@ All notable milestone changes to the Rehabify Physiotherapy Clinic website are r
 
 ## [Unreleased]
 
+### Stage 7 — SEO, WCAG 2.2 AA Accessibility, Performance & CI (2026-12-31)
+- Added verification-gated `MedicalClinic` JSON-LD (`lib/structured-data.ts`) and unit tests (`tests/unit/structured-data.test.ts`) ensuring zero unverified contact/hours/services/credentials or fake reviews are published.
+- Added editorial 1200×630 Open Graph preview image (`app/opengraph-image.tsx`), Twitter Card metadata (`lib/metadata.ts`), and Rehabify brand SVG favicon (`app/icon.svg`, removing default starter `favicon.ico`).
+- Added `@axe-core/playwright@4.14.1` and Stage 7 accessibility + SEO Playwright suite (`tests/e2e/accessibility-seo.spec.ts`).
+- Fixed 3 real WCAG 2.2 AA violations surfaced by `axe-core`: `Approach` numeral color contrast (`3.5:1` → `12.6:1`), `Location` `<dl>` nesting semantics (WCAG 1.3.1), and Label-in-Name accessible naming on brand links and `LanguageSwitcher` (WCAG 2.5.3).
+- Ran Lighthouse diagnostics (`docs/stage-7-audit-report.md`): Mobile Performance `98` (`0.9s` LCP, `0` CLS, `386–390 KiB`), Desktop Performance `100` (`0.3s` LCP, `0` CLS), Accessibility `100`, Best Practices `100`, and Production-mode SEO `100`.
+- Added GitHub Actions CI workflow (`.github/workflows/ci.yml`) running lint, typecheck, unit tests, production build, and Playwright E2E/axe checks.
+
 ### Stage 5 & Stage 6 — Motion System & Functional E2E Integration (2026-12-30)
 - Added `motion@15.0.3` and implemented hydration-safe reduced-motion architecture: `ReducedMotionProvider` (`<MotionConfig reducedMotion="user">`), restrained scroll `Reveal` wrapper, offscreen-pausing `HeroVisual` SVG animation, bilingual `MovementTicker` with CSS `motion-reduce` static fallback, staggered first-paint CSS Hero entrance, and tactile hover/press micro-interactions on `Button` and `ServiceRow`.
 - Added `@playwright/test@1.66.1`, `playwright.config.ts`, `test:e2e` script, and full Stage 6 E2E suite (`tests/e2e/rehabify.spec.ts`) covering F-01–F-16, A-01/A-04/A-05/A-08/A-10, and responsive overflow checks across `360px`, `375px`, `768px`, `1024px`, and `1440px` in EN and HI.
