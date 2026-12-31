@@ -37,7 +37,7 @@ Follows Master Bible Sections 12, 16, 18, and Appendix B.
 - [x] No console errors on key journeys
 - [x] No missing assets
 - [x] No exposed secrets
-- [ ] Deployment and rollback documented (production domain/host pending Stage 8–9)
+- [x] Deployment and rollback documented (`docs/stage-8-deployment-runbook.md`)
 
 ### Release
 - [ ] Staging reviewed by Flopilot
