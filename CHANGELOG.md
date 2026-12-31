@@ -4,6 +4,11 @@ All notable milestone changes to the Rehabify Physiotherapy Clinic website are r
 
 ## [Unreleased]
 
+### Stage 8 (Prep) — Vercel Deployment Configuration & Runbook (2026-12-31)
+- Updated `config/site.ts` with `resolveSiteBaseUrl()` supporting automatic Vercel production (`VERCEL_PROJECT_PRODUCTION_URL`) and preview (`VERCEL_URL`) URL resolution plus unit test coverage.
+- Added `vercel.json` (Next.js framework preset + baseline security headers) and `.env.example`.
+- Added `docs/stage-8-deployment-runbook.md` covering Vercel staging setup, Dr. Kritika UAT checklist, Stage 9 production cutover, and Section 16.3 instant rollback procedure.
+
 ### Stage 7 — SEO, WCAG 2.2 AA Accessibility, Performance & CI (2026-12-31)
 - Added verification-gated `MedicalClinic` JSON-LD (`lib/structured-data.ts`) and unit tests (`tests/unit/structured-data.test.ts`) ensuring zero unverified contact/hours/services/credentials or fake reviews are published.
 - Added editorial 1200×630 Open Graph preview image (`app/opengraph-image.tsx`), Twitter Card metadata (`lib/metadata.ts`), and Rehabify brand SVG favicon (`app/icon.svg`, removing default starter `favicon.ico`).
