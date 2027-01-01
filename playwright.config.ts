@@ -16,7 +16,7 @@ export default defineConfig({
     ...(hasSystemChrome ? { channel: "chrome" } : {}),
   },
   webServer: {
-    command: "pnpm start -p 3100",
+    command: "pnpm exec next start -p 3100",
     url: "http://127.0.0.1:3100",
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

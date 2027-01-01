@@ -76,6 +76,6 @@ describe("clinicConfig & contact URL builders", () => {
     expect(
       resolveSiteBaseUrl({ VERCEL_URL: "rehabify-git-preview.vercel.app" })
     ).toBe("https://rehabify-git-preview.vercel.app");
-    expect(resolveSiteBaseUrl({})).toBe("http://localhost:3000");
+    expect(resolveSiteBaseUrl({})).toBe("http://localhost:3006");
   });
 });
