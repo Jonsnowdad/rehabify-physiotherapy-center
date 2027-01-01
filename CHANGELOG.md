@@ -4,6 +4,9 @@ All notable milestone changes to the Rehabify Physiotherapy Clinic website are r
 
 ## [Unreleased]
 
+### Local Development Configuration (2027-01-01)
+- Updated default `dev` and `start` scripts and local fallback URL to port `3006` (`-p 3006`) to avoid port `3000` collisions.
+
 ### Stage 8 (Prep) — Vercel Deployment Configuration & Runbook (2026-12-31)
 - Updated `config/site.ts` with `resolveSiteBaseUrl()` supporting automatic Vercel production (`VERCEL_PROJECT_PRODUCTION_URL`) and preview (`VERCEL_URL`) URL resolution plus unit test coverage.
 - Added `vercel.json` (Next.js framework preset + baseline security headers) and `.env.example`.

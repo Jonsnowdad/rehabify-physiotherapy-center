@@ -44,7 +44,7 @@ export function resolveSiteBaseUrl(
     return `https://${vercelPreview.replace(/^https?:\/\//, "").replace(/\/$/, "")}`;
   }
 
-  return "http://localhost:3000";
+  return "http://localhost:3006";
 }
 
 export const siteConfig = {
